@@ -1,0 +1,49 @@
+app:
+  title: "船舶装备故障诊断智能问答系统"
+  page_icon: "🚢"
+  layout: "wide"
+  intro_enabled: true
+
+neo4j:
+  uri: "bolt://127.0.0.1:7687"
+  user: "neo4j"
+  password: "12345678"
+  database: "neo4j"
+  fulltext_index_name: "node_fulltext"
+
+models:
+  embedding_model_path: "models/bge-small-zh-v1.5"
+  llm_model_path: "models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  llm_n_ctx: 2048
+  llm_n_threads: 8
+
+index:
+  faiss_index_path: "faiss_index.bin"
+  meta_path: "index_meta.pkl"
+  synonyms_path: "synonyms.json"
+
+retrieval:
+  top_k_vector: 8
+  top_k_keyword: 8
+  top_k_hybrid: 6
+  keyword_weight: 0.35
+  vector_weight: 0.65
+  relation_limit_per_node: 5
+  allow_domain_guard: true
+
+generation:
+  max_new_tokens: 320
+  temperature: 0.25
+
+competition:
+  ontology_entities:
+    - "设备"
+    - "子系统"
+    - "零部件"
+    - "故障现象"
+    - "故障原因"
+    - "检测项"
+    - "维修步骤"
+    - "注意事项"
+    - "工具备件"
+    - "案例来源"
